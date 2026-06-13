@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Our World Cup Bracket — 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fcfbf4; --rule:#bcd2ea; --margin:#e9a6a1; --ink:#1f3c88; --ink2:#27418f;
+    --pencil:#3b3b3b; --red:#c0392b; --gold:#caa23c; --hl:#fff39a; --shadow:rgba(40,40,40,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{font-family:'Patrick Hand',cursive;background:#6b7a55;
+    background-image:radial-gradient(circle at 30% 20%, #7c8b63, #5c6a49);
+    color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;perspective:1600px;}
+  .page{position:relative;width:100%;max-width:520px;height:100%;max-height:880px;background:var(--paper);
+    border-radius:6px;box-shadow:0 18px 40px var(--shadow), 0 2px 0 #e7e4d4 inset;
+    background-image:linear-gradient(var(--paper) 0 0),repeating-linear-gradient(transparent 0 30px, var(--rule) 30px 31px);
+    background-position:0 0, 0 44px;background-repeat:no-repeat, repeat;overflow:hidden;display:flex;flex-direction:column;
+    transform-origin:left center;animation:flipIn .55s ease both;}
+  .page::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:2px;background:var(--margin);opacity:.7;}
+  .page::after{content:"";position:absolute;left:13px;top:0;bottom:0;width:14px;
+    background-image:radial-gradient(circle, rgba(120,120,120,.25) 0 5px, transparent 6px);
+    background-size:14px 120px;background-repeat:repeat-y;background-position:0 60px;}
+  @keyframes flipIn{from{transform:rotateY(-92deg);opacity:.2;}to{transform:rotateY(0);opacity:1;}}
+  @keyframes flipOut{from{transform:rotateY(0);opacity:1;}to{transform:rotateY(95deg);opacity:.1;}}
+  .flipping{animation:flipOut .42s ease forwards;}
+  .inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:18px 20px 16px 56px;overflow-y:auto;overflow-x:hidden;}
+  .inner::-webkit-scrollbar{width:0;}
+  h1,h2{font-family:'Caveat',cursive;margin:0;color:var(--ink);font-weight:700;line-height:1;}
+  .eyebrow{font-family:'Caveat',cursive;color:var(--red);font-size:20px;letter-spacing:.5px;transform:rotate(-1.5deg);}
+  .round-title{font-size:40px;transform:rotate(-1deg);}
+  .sub{font-family:'Patrick Hand',cursive;color:var(--pencil);font-size:15px;opacity:.8;margin-top:2px;}
+  .stamp{position:absolute;top:16px;right:14px;z-index:5;font-family:'Caveat',cursive;font-weight:700;font-size:17px;
+    color:var(--red);border:2.5px solid var(--red);border-radius:8px;padding:3px 9px;transform:rotate(8deg);opacity:.82;
+    text-transform:uppercase;letter-spacing:1px;}
+  .stamp.blue{color:var(--ink);border-color:var(--ink);transform:rotate(-6deg);}
+  .cover{justify-content:center;align-items:center;text-align:center;gap:6px;padding-right:40px;}
+  .cover .big{font-family:'Caveat',cursive;font-weight:700;font-size:72px;line-height:.9;color:var(--ink);}
+  .cover .yr{font-family:'Caveat',cursive;font-size:104px;font-weight:700;color:var(--red);line-height:.8;margin:2px 0 6px;}
+  .cover .note{font-size:16px;color:var(--pencil);max-width:300px;line-height:1.45;transform:rotate(-.6deg);margin-top:14px;}
+  .doodle-ball{font-size:46px;}
+  .tap{font-family:'Caveat',cursive;font-size:26px;color:var(--ink2);margin-top:18px;animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.45;}50%{opacity:1;}}
+  .groups-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px;}
+  .grp{opacity:0;transform:translateY(6px);animation:rise .35s ease forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .grp h3{font-family:'Caveat',cursive;font-size:22px;color:var(--red);margin:0 0 1px;font-weight:700;}
+  .grp ol{margin:0;padding-left:20px;}
+  .grp li{font-size:14.5px;color:var(--ink);line-height:1.28;}
+  .grp li:first-child{font-weight:bold;}
+  .matches{display:flex;flex-direction:column;gap:9px;margin-top:14px;flex:1;}
+  .match{display:flex;flex-direction:column;gap:3px;opacity:0;animation:rise .3s ease forwards;}
+  .vsrow{display:flex;align-items:stretch;gap:8px;}
+  .team{position:relative;flex:1;font-size:19px;color:var(--ink);padding:5px 8px;border-radius:6px;
+    display:flex;align-items:center;gap:7px;transition:background .15s;}
+  .team .seed{font-size:12px;color:#9a9a9a;font-family:'Patrick Hand';min-width:16px;}
+  .team.win{color:var(--red);font-weight:bold;}
+  .team.lose{color:#a7a7a7;text-decoration:line-through;text-decoration-color:#cfcfcf;}
+  .vs{font-family:'Caveat',cursive;color:#aa9;font-size:18px;align-self:center;padding:0 2px;}
+  .caption{font-family:'Caveat',cursive;color:var(--pencil);font-size:17px;padding-left:10px;min-height:20px;opacity:.85;}
+  .circle-svg{position:absolute;inset:-7px -4px;width:calc(100% + 8px);height:calc(100% + 14px);pointer-events:none;overflow:visible;}
+  .circle-svg ellipse{fill:none;stroke:var(--red);stroke-width:2.4;stroke-dasharray:300;stroke-dashoffset:300;stroke-linecap:round;}
+  .team.win .circle-svg ellipse{animation:draw .5s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .bar{position:relative;z-index:6;display:flex;gap:10px;justify-content:center;align-items:center;
+    padding:10px 16px 14px 56px;flex-wrap:wrap;}
+  .btn{font-family:'Caveat',cursive;font-weight:700;font-size:23px;background:var(--ink);color:#fff;border:none;
+    border-radius:30px;padding:9px 26px;cursor:pointer;box-shadow:0 4px 0 #15295e;transition:transform .08s, box-shadow .08s;}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15295e;}
+  .pairwrap{display:flex;flex-direction:column;gap:18px;margin-top:18px;flex:1;justify-content:center;}
+  .champ{align-items:center;justify-content:center;text-align:center;gap:4px;padding-right:40px;}
+  .champ .cup{font-size:84px;animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
+  .champ .label{font-family:'Caveat',cursive;font-size:26px;color:var(--pencil);}
+  .champ .name{font-family:'Caveat',cursive;font-weight:700;font-size:74px;color:var(--red);line-height:.9;margin:2px 12px;}
+  .champ .path{font-size:14px;color:var(--ink);opacity:.85;max-width:320px;line-height:1.5;margin-top:14px;}
+  .champ .ded{font-size:15px;color:var(--pencil);max-width:320px;line-height:1.45;margin-top:18px;transform:rotate(-.5deg);}
+  .confetti{position:fixed;top:-20px;font-size:22px;z-index:50;pointer-events:none;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9;}}
+  @media (prefers-reduced-motion: reduce){.page,.grp,.match,.team.win .circle-svg ellipse{animation-duration:.01s !important;}}
+  @media (max-height:680px){.cover .big{font-size:56px;}.cover .yr{font-size:80px;}.round-title{font-size:33px;}.team{font-size:17px;}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+/* ---------- DATA ---------- */
+const RANK = {
+  'Spain':1,'Argentina':2,'France':3,'England':4,'Brazil':5,'Portugal':6,'Netherlands':7,'Belgium':8,
+  'Croatia':10,'Germany':11,'Morocco':12,'Colombia':13,'Mexico':14,'Uruguay':15,'USA':16,'Japan':17,
+  'Senegal':18,'Switzerland':19,'Iran':20,'Austria':22,'Ecuador':23,'South Korea':24,'Australia':25,
+  'Sweden':26,'Türkiye':27,'Norway':30,'Canada':31,'Egypt':33,'Algeria':38,'Czechia':40,'Tunisia':41,
+  'Scotland':43,'Ivory Coast':44,'Panama':45,'Qatar':50,'Uzbekistan':51,'Paraguay':54,'DR Congo':56,
+  'Saudi Arabia':58,'Iraq':59,'South Africa':60,'Jordan':64,'Bosnia & H.':70,'Cape Verde':72,'Ghana':73,
+  'Haiti':83,'New Zealand':86,'Curaçao':90
+};
+const GROUPS = [
+  ['A',['Mexico','South Korea','Czechia','South Africa']],['B',['Switzerland','Canada','Qatar','Bosnia & H.']],
+  ['C',['Brazil','Morocco','Scotland','Haiti']],['D',['USA','Türkiye','Australia','Paraguay']],
+  ['E',['Germany','Ecuador','Ivory Coast','Curaçao']],['F',['Netherlands','Japan','Sweden','Tunisia']],
+  ['G',['Belgium','Iran','Egypt','New Zealand']],['H',['Spain','Uruguay','Saudi Arabia','Cape Verde']],
+  ['I',['France','Senegal','Norway','Iraq']],['J',['Argentina','Austria','Algeria','Jordan']],
+  ['K',['Portugal','Colombia','Uzbekistan','DR Congo']],['L',['England','Croatia','Panama','Ghana']]
+];
+const R32 = [
+  ['Germany','Australia'],['France','Sweden'],['South Korea','Canada'],['Netherlands','Morocco'],
+  ['Brazil','Japan'],['Ecuador','Senegal'],['Mexico','Scotland'],['England','Norway'],
+  ['Colombia','Croatia'],['Spain','Austria'],['USA','Algeria'],['Belgium','Czechia'],
+  ['Argentina','Uruguay'],['Türkiye','Iran'],['Switzerland','Egypt'],['Portugal','Ivory Coast']
+];
+const R16F=[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15]];
+const QFF=[[0,1],[4,5],[2,3],[6,7]];
+const SFF=[[0,1],[2,3]];
+/* R32 = ranking. Everything after R32 is called by hand: */
+const PICKS = {
+  R16:['France','Netherlands','Brazil','England','Spain','Belgium','Argentina','Portugal'],
+  QF:['France','Spain','Brazil','Argentina'],
+  SF:['Spain','Argentina'],
+  F:['Spain']
+};
+const CAP = {
+  R16:null,
+  QF:['France — too deep.','Spain, no trouble.','Brazil. England always crack in these.','champions roll on — Argentina.'],
+  SF:['the big one — Spain edge it, barely.','superclásico. Argentina know how to win these.'],
+  F:['SPAIN. world champions 2026 🏆']
+};
+const byRank=(a,b)=> (RANK[a]??99)<=(RANK[b]??99)?a:b;
+function autoCaption(a,b){
+  const w=byRank(a,b);const gap=Math.abs((RANK[a]??99)-(RANK[b]??99));
+  if(gap>=22) return w+" — easy.";
+  if(gap>=12) return w+", no doubt.";
+  if(gap>=6)  return w+" should take it.";
+  return "close one… rank says "+w+".";
+}
+/* ---------- STATE ---------- */
+const S={};
+const stage=document.getElementById('stage');
+let page=0;
+const PAGES=['cover','groups','R32','R16','QF','SF','F','champ'];
+/* ---------- HELPERS ---------- */
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function circleSVG(){
+  const ns="http://www.w3.org/2000/svg";
+  const s=document.createElementNS(ns,'svg');s.setAttribute('class','circle-svg');s.setAttribute('viewBox','0 0 200 44');s.setAttribute('preserveAspectRatio','none');
+  const e=document.createElementNS(ns,'ellipse');
+  e.setAttribute('cx','100');e.setAttribute('cy','22');e.setAttribute('rx','96');e.setAttribute('ry','19');
+  e.setAttribute('transform','rotate(-1.5 100 22)');s.appendChild(e);return s;
+}
+function newPage(extraClass){const p=el('div','page '+(extraClass||''));const inner=el('div','inner');p.appendChild(inner);return {p,inner};}
+function mount(node){stage.innerHTML='';stage.appendChild(node);}
+function flipTo(next){const cur=stage.querySelector('.page');if(cur){cur.classList.add('flipping');setTimeout(next,360);}else next();}
+function stamp(txt,blue){return el('div','stamp'+(blue?' blue':''),txt);}
+function addBar(page,btns){const bar=el('div','bar');btns.forEach(b=>bar.appendChild(b));page.appendChild(bar);return bar;}
+function mkBtn(label,fn){const b=el('button','btn',label);b.addEventListener('click',fn);return b;}
+function teamChip(name){const t=el('div','team');t.appendChild(el('span','seed',RANK[name]?('#'+RANK[name]):''));t.appendChild(el('span','tname',name));return t;}
+/* ---------- COVER ---------- */
+function renderCover(){
+  const {p,inner}=newPage('cover');
+  inner.appendChild(el('div','doodle-ball','⚽'));
+  inner.appendChild(el('div','big','Our'));
+  inner.appendChild(el('div','big','World Cup'));
+  inner.appendChild(el('div','yr','2026'));
+  inner.appendChild(el('div','note','Twenty years ago — no computers. Just the weekend paper, a notebook, and two brothers arguing over every match. Here is how we did it.'));
+  inner.appendChild(el('div','tap','tap to open ▸'));
+  p.addEventListener('click',()=>go(1));mount(p);
+}
+/* ---------- GROUPS ---------- */
+function renderGroups(){
+  const {p,inner}=newPage();
+  inner.appendChild(el('div','eyebrow','first, the draw —'));
+  inner.appendChild(el('h2','round-title','The 12 Groups'));
+  inner.appendChild(el('div','sub','ranking decides the round of 32. after that, we call it ourselves.'));
+  const grid=el('div','groups-grid');
+  GROUPS.forEach(([letter,teams],i)=>{
+    const g=el('div','grp');g.style.animationDelay=(i*55)+'ms';
+    g.appendChild(el('h3','','Group '+letter));
+    const ol=el('ol');
+    [...teams].sort((a,b)=>(RANK[a]??99)-(RANK[b]??99)).forEach(t=>ol.appendChild(el('li','',t)));
+    g.appendChild(ol);grid.appendChild(g);
+  });
+  inner.appendChild(grid);
+  inner.appendChild(stamp('the draw',true));
+  mount(p);addBar(p,[mkBtn('build the bracket ▸',()=>go(2))]);
+}
+/* ---------- AUTO ROUNDS (all of them now) ---------- */
+function matchupsFor(round){
+  if(round==='R32') return R32.slice();
+  if(round==='R16') return R16F.map(([x,y])=>[S.R32[x],S.R32[y]]);
+  if(round==='QF')  return QFF.map(([x,y])=>[S.R16[x],S.R16[y]]);
+  if(round==='SF')  return SFF.map(([x,y])=>[S.QF[x],S.QF[y]]);
+  if(round==='F')   return [[S.SF[0],S.SF[1]]];
+}
+function computeWinners(round){
+  const ms=matchupsFor(round);
+  if(round==='R32') return ms.map(([a,b])=>byRank(a,b));
+  return ms.map((m,i)=>{const pk=PICKS[round][i];return (pk===m[0]||pk===m[1])?pk:byRank(m[0],m[1]);});
+}
+function renderAuto(round,t){
+  const {p,inner}=newPage();
+  inner.appendChild(el('div','eyebrow',t.eye));
+  inner.appendChild(el('h2','round-title',t.title));
+  inner.appendChild(el('div','sub',t.sub));
+  const wrap=el('div','matches');inner.appendChild(wrap);
+  inner.appendChild(stamp(t.stamp,t.stampBlue));
+  const ms=matchupsFor(round);const wins=computeWinners(round);
+  const rows=ms.map((m,i)=>{
+    const mEl=el('div','match');mEl.style.animationDelay=(i*40)+'ms';
+    const vs=el('div','vsrow');const tA=teamChip(m[0]),tB=teamChip(m[1]);
+    vs.appendChild(tA);vs.appendChild(el('div','vs','v'));vs.appendChild(tB);
+    const cap=el('div','caption','');mEl.appendChild(vs);mEl.appendChild(cap);wrap.appendChild(mEl);
+    return {tA,tB,cap,a:m[0],b:m[1],w:wins[i]};
+  });
+  S[round]=wins;mount(p);
+  const bar=addBar(p,[]);let i=0;
+  function step(){
+    if(i>=rows.length){bar.innerHTML='';bar.appendChild(mkBtn(t.next,()=>go(PAGES.indexOf(round)+1)));return;}
+    const r=rows[i];const winChip=(r.w===r.a)?r.tA:r.tB;const loseChip=(r.w===r.a)?r.tB:r.tA;
+    winChip.classList.add('win');winChip.appendChild(circleSVG());loseChip.classList.add('lose');
+    r.cap.textContent=(CAP[round]&&CAP[round][i])?CAP[round][i]:autoCaption(r.a,r.b);
+    r.cap.scrollIntoView({block:'nearest',behavior:'smooth'});
+    i++;setTimeout(step,760);
+  }
+  setTimeout(step,520);
+}
+/* ---------- CHAMPION ---------- */
+function tracePath(team){
+  const out=[];
+  ['QF','SF','F'].forEach(r=>{matchupsFor(r).forEach((m,i)=>{if(S[r][i]===team){const opp=m[0]===team?m[1]:m[0];out.push('beat '+opp);}});});
+  return out;
+}
+function confetti(){
+  const emo=['⚽','🏆','✨','🎉','🔵','🔴'];
+  for(let i=0;i<34;i++){const c=el('span','confetti',emo[i%emo.length]);
+    c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2.6+Math.random()*2.4)+'s';
+    c.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000);}
+}
+function renderChamp(){
+  const champ=S.F[0];const {p,inner}=newPage('champ');
+  inner.appendChild(el('div','cup','🏆'));
+  inner.appendChild(el('div','label','our 2026 World Cup winner —'));
+  inner.appendChild(el('div','name',champ));
+  inner.appendChild(el('div','path','their road: '+tracePath(champ).join('  ›  ')));
+  inner.appendChild(el('div','ded','Now you do one. Take the groups, a pen, and argue it out with someone. Whoever you circle — that is your bracket. ⚽'));
+  mount(p);addBar(p,[mkBtn('↺ do it again',()=>go(0))]);confetti();
+}
+/* ---------- ROUTER ---------- */
+function go(n){
+  flipTo(()=>{
+    page=n;const name=PAGES[n];
+    if(name==='cover'){for(const k in S)delete S[k];renderCover();}
+    else if(name==='groups')renderGroups();
+    else if(name==='R32')renderAuto('R32',{eye:'round of 32 —',title:'Round of 32',sub:'watch — ranking decides every one.',stamp:'by the rankings',stampBlue:true,next:'next round ▸'});
+    else if(name==='R16')renderAuto('R16',{eye:'round of 16 —',title:'Round of 16',sub:'still on ranking. circling the favourites.',stamp:'by the rankings',stampBlue:true,next:'on to the quarters ▸'});
+    else if(name==='QF')renderAuto('QF',{eye:'now it gets good —',title:'Quarter-finals',sub:'ranking is done. these are the calls.',stamp:'the picks',stampBlue:false,next:'into the semis ▸'});
+    else if(name==='SF')renderAuto('SF',{eye:'final four —',title:'Semi-finals',sub:'two games from the cup.',stamp:'the picks',stampBlue:false,next:'to the final ▸'});
+    else if(name==='F')renderAuto('F',{eye:'the big one —',title:'The Final',sub:'one match. one winner.',stamp:'the picks',stampBlue:false,next:'lift the cup 🏆'});
+    else if(name==='champ')renderChamp();
+  });
+}
+renderCover();
+</script>
+</body>
+</html>

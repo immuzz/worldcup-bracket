@@ -40,11 +40,15 @@
     color:var(--red);border:2.5px solid var(--red);border-radius:8px;padding:3px 9px;transform:rotate(8deg);opacity:.82;
     text-transform:uppercase;letter-spacing:1px;}
   .stamp.blue{color:var(--ink);border-color:var(--ink);transform:rotate(-6deg);}
-  .cover{justify-content:center;align-items:center;text-align:center;gap:6px;padding-right:40px;}
-  .cover .big{font-family:'Caveat',cursive;font-weight:700;font-size:72px;line-height:.9;color:var(--ink);}
-  .cover .yr{font-family:'Caveat',cursive;font-size:104px;font-weight:700;color:var(--red);line-height:.8;margin:2px 0 6px;}
-  .cover .note{font-size:16px;color:var(--pencil);max-width:300px;line-height:1.45;transform:rotate(-.6deg);margin-top:14px;}
-  .doodle-ball{font-size:46px;}
+  .cover{justify-content:center;align-items:center;text-align:center;gap:3px;padding-right:40px;}
+  .cover .fam{font-family:'Caveat',cursive;font-weight:700;font-size:60px;line-height:.86;color:var(--ink);}
+  .cover .big{font-family:'Caveat',cursive;font-weight:700;font-size:38px;line-height:.9;color:var(--ink);opacity:.92;}
+  .cover .yr{font-family:'Caveat',cursive;font-size:64px;font-weight:700;color:var(--red);line-height:.78;margin:0 0 2px;}
+  .cover .place{font-family:'Caveat',cursive;font-size:22px;color:var(--ink2);margin-top:1px;}
+  .cover .note{font-size:15px;color:var(--pencil);max-width:300px;line-height:1.42;transform:rotate(-.6deg);margin-top:11px;}
+  .cover .scene{width:100%;max-width:330px;margin:9px 0 3px;filter:drop-shadow(0 6px 10px rgba(40,40,40,.16));}
+  .cover .scene svg{width:100%;height:auto;display:block;border-radius:8px;}
+  .cover .cap{font-family:'Patrick Hand',cursive;font-size:12px;color:#8c8c7c;margin-top:1px;letter-spacing:.3px;}
   .tap{font-family:'Caveat',cursive;font-size:26px;color:var(--ink2);margin-top:18px;animation:pulse 1.4s ease-in-out infinite;}
   @keyframes pulse{0%,100%{opacity:.45;}50%{opacity:1;}}
   .groups-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px;}
@@ -57,23 +61,25 @@
   .matches{display:flex;flex-direction:column;gap:9px;margin-top:14px;flex:1;}
   .match{display:flex;flex-direction:column;gap:3px;opacity:0;animation:rise .3s ease forwards;}
   .vsrow{display:flex;align-items:stretch;gap:8px;}
-  .team{position:relative;flex:1;font-size:19px;color:var(--ink);padding:5px 8px;border-radius:6px;
+  .team{position:relative;flex:1;font-size:19px;color:var(--ink);padding:6px 8px;border-radius:6px;
     display:flex;align-items:center;gap:7px;transition:background .15s;}
   .team .seed{font-size:12px;color:#9a9a9a;font-family:'Patrick Hand';min-width:16px;}
+  .team.pickable{cursor:pointer;}
+  .team.pickable:active{background:rgba(255,243,154,.55);}
   .team.win{color:var(--red);font-weight:bold;}
   .team.lose{color:#a7a7a7;text-decoration:line-through;text-decoration-color:#cfcfcf;}
   .vs{font-family:'Caveat',cursive;color:#aa9;font-size:18px;align-self:center;padding:0 2px;}
-  .caption{font-family:'Caveat',cursive;color:var(--pencil);font-size:17px;padding-left:10px;min-height:20px;opacity:.85;}
   .circle-svg{position:absolute;inset:-7px -4px;width:calc(100% + 8px);height:calc(100% + 14px);pointer-events:none;overflow:visible;}
   .circle-svg ellipse{fill:none;stroke:var(--red);stroke-width:2.4;stroke-dasharray:300;stroke-dashoffset:300;stroke-linecap:round;}
-  .team.win .circle-svg ellipse{animation:draw .5s ease forwards;}
+  .team.win .circle-svg ellipse{animation:draw .45s ease forwards;}
   @keyframes draw{to{stroke-dashoffset:0;}}
   .bar{position:relative;z-index:6;display:flex;gap:10px;justify-content:center;align-items:center;
     padding:10px 16px 14px 56px;flex-wrap:wrap;}
   .btn{font-family:'Caveat',cursive;font-weight:700;font-size:23px;background:var(--ink);color:#fff;border:none;
     border-radius:30px;padding:9px 26px;cursor:pointer;box-shadow:0 4px 0 #15295e;transition:transform .08s, box-shadow .08s;}
   .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #15295e;}
-  .pairwrap{display:flex;flex-direction:column;gap:18px;margin-top:18px;flex:1;justify-content:center;}
+  .hint{font-family:'Caveat',cursive;font-size:21px;color:var(--red);text-align:center;width:100%;}
+  .pairwrap{display:flex;flex-direction:column;gap:16px;margin-top:16px;flex:1;justify-content:center;}
   .champ{align-items:center;justify-content:center;text-align:center;gap:4px;padding-right:40px;}
   .champ .cup{font-size:84px;animation:bob 1.8s ease-in-out infinite;}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
@@ -84,7 +90,7 @@
   .confetti{position:fixed;top:-20px;font-size:22px;z-index:50;pointer-events:none;animation:fall linear forwards;}
   @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9;}}
   @media (prefers-reduced-motion: reduce){.page,.grp,.match,.team.win .circle-svg ellipse{animation-duration:.01s !important;}}
-  @media (max-height:680px){.cover .big{font-size:56px;}.cover .yr{font-size:80px;}.round-title{font-size:33px;}.team{font-size:17px;}}
+  @media (max-height:680px){.cover .fam{font-size:46px;}.cover .big{font-size:30px;}.cover .yr{font-size:50px;}.cover .scene{max-width:260px;}.cover .note{font-size:13.5px;}.round-title{font-size:33px;}.team{font-size:17px;}}
 </style>
 </head>
 <body>
@@ -108,6 +114,8 @@ const GROUPS = [
   ['I',['France','Senegal','Norway','Iraq']],['J',['Argentina','Austria','Algeria','Jordan']],
   ['K',['Portugal','Colombia','Uzbekistan','DR Congo']],['L',['England','Croatia','Panama','Ghana']]
 ];
+/* The 32 qualifiers are decided BY RANKING (group winners, runners-up + 8 best 3rd-place),
+   paired per the official FIFA knockout bracket. From here on, every winner is YOUR pick. */
 const R32 = [
   ['Germany','Australia'],['France','Sweden'],['South Korea','Canada'],['Netherlands','Morocco'],
   ['Brazil','Japan'],['Ecuador','Senegal'],['Mexico','Scotland'],['England','Norway'],
@@ -117,27 +125,6 @@ const R32 = [
 const R16F=[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[14,15]];
 const QFF=[[0,1],[4,5],[2,3],[6,7]];
 const SFF=[[0,1],[2,3]];
-/* R32 = ranking. Everything after R32 is called by hand: */
-const PICKS = {
-  R16:['France','Netherlands','Brazil','England','Spain','Belgium','Argentina','Portugal'],
-  QF:['France','Spain','Brazil','Argentina'],
-  SF:['Spain','Argentina'],
-  F:['Spain']
-};
-const CAP = {
-  R16:null,
-  QF:['France — too deep.','Spain, no trouble.','Brazil. England always crack in these.','champions roll on — Argentina.'],
-  SF:['the big one — Spain edge it, barely.','superclásico. Argentina know how to win these.'],
-  F:['SPAIN. world champions 2026 🏆']
-};
-const byRank=(a,b)=> (RANK[a]??99)<=(RANK[b]??99)?a:b;
-function autoCaption(a,b){
-  const w=byRank(a,b);const gap=Math.abs((RANK[a]??99)-(RANK[b]??99));
-  if(gap>=22) return w+" — easy.";
-  if(gap>=12) return w+", no doubt.";
-  if(gap>=6)  return w+" should take it.";
-  return "close one… rank says "+w+".";
-}
 /* ---------- STATE ---------- */
 const S={};
 const stage=document.getElementById('stage');
@@ -158,24 +145,104 @@ function flipTo(next){const cur=stage.querySelector('.page');if(cur){cur.classLi
 function stamp(txt,blue){return el('div','stamp'+(blue?' blue':''),txt);}
 function addBar(page,btns){const bar=el('div','bar');btns.forEach(b=>bar.appendChild(b));page.appendChild(bar);return bar;}
 function mkBtn(label,fn){const b=el('button','btn',label);b.addEventListener('click',fn);return b;}
-function teamChip(name){const t=el('div','team');t.appendChild(el('span','seed',RANK[name]?('#'+RANK[name]):''));t.appendChild(el('span','tname',name));return t;}
+function teamChip(name,pickable){const t=el('div','team'+(pickable?' pickable':''));t.appendChild(el('span','seed',RANK[name]?('#'+RANK[name]):''));t.appendChild(el('span','tname',name));return t;}
+function matchupsFor(round){
+  if(round==='R32') return R32.slice();
+  if(round==='R16') return R16F.map(([x,y])=>[S.R32[x],S.R32[y]]);
+  if(round==='QF')  return QFF.map(([x,y])=>[S.R16[x],S.R16[y]]);
+  if(round==='SF')  return SFF.map(([x,y])=>[S.QF[x],S.QF[y]]);
+  if(round==='F')   return [[S.SF[0],S.SF[1]]];
+}
 /* ---------- COVER ---------- */
+/* Aziziyah, Makkah at dusk — illustrated (no Kaaba, with adab): hills, a local masjid minaret, apartments, palms. */
+const AZIZIYAH_SVG = `
+<svg viewBox="0 0 340 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aziziyah neighbourhood, Makkah, at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22386c"/><stop offset="0.55" stop-color="#7c4f6d"/><stop offset="1" stop-color="#e6a25c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.85">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="340" height="180" rx="8" fill="url(#sky)"/>
+  <ellipse cx="172" cy="150" rx="150" ry="62" fill="url(#glow)"/>
+  <circle cx="289" cy="33" r="12" fill="#f6e9c4"/><circle cx="294" cy="29" r="10" fill="#34406e"/>
+  <circle cx="262" cy="26" r="1.6" fill="#fff" opacity=".9"/><circle cx="307" cy="52" r="1.2" fill="#fff" opacity=".8"/><circle cx="244" cy="44" r="1" fill="#fff" opacity=".7"/>
+  <path d="M0 120 L40 92 L78 116 L120 86 L168 118 L210 90 L260 120 L300 96 L340 122 L340 180 L0 180 Z" fill="#352a44" opacity=".95"/>
+  <path d="M0 132 L55 110 L110 130 L165 108 L225 132 L285 112 L340 132 L340 180 L0 180 Z" fill="#46384f" opacity=".9"/>
+  <g>
+    <rect x="57" y="66" width="7" height="72" fill="#d8c4a2"/>
+    <rect x="56" y="92" width="9" height="3" fill="#b89a72"/><rect x="56" y="112" width="9" height="3" fill="#b89a72"/>
+    <path d="M57 66 q3.5 -9 7 0 Z" fill="#c9a96a"/>
+    <circle cx="60.5" cy="56" r="3.2" fill="#caa23c"/>
+    <path d="M60.5 49.6 a2.7 2.7 0 1 0 1.9 4.9 a2.1 2.1 0 1 1 -1.9 -4.9 Z" fill="#e8c860"/>
+  </g>
+  <rect x="10" y="100" width="34" height="80" fill="#c8ac82"/><rect x="150" y="94" width="36" height="86" fill="#c8ac82"/>
+  <rect x="250" y="102" width="30" height="78" fill="#bfa074"/><rect x="298" y="92" width="34" height="88" fill="#c8ac82"/>
+  <rect x="80" y="78" width="40" height="102" fill="#cdb088"/><rect x="112" y="78" width="8" height="102" fill="#a98860"/>
+  <rect x="120" y="106" width="34" height="74" fill="#c2a074"/><rect x="148" y="106" width="6" height="74" fill="#a3835a"/>
+  <rect x="186" y="86" width="42" height="94" fill="#cdb088"/><rect x="220" y="86" width="8" height="94" fill="#a98860"/>
+  <rect x="226" y="112" width="30" height="68" fill="#c2a074"/>
+  <g fill="#6f5c44">
+    <rect x="86" y="100" width="5" height="6"/><rect x="100" y="90" width="5" height="6"/><rect x="100" y="118" width="5" height="6"/><rect x="86" y="136" width="5" height="6"/><rect x="100" y="154" width="5" height="6"/>
+    <rect x="126" y="114" width="5" height="6"/><rect x="140" y="130" width="5" height="6"/><rect x="126" y="146" width="5" height="6"/>
+    <rect x="192" y="96" width="5" height="6"/><rect x="206" y="124" width="5" height="6"/><rect x="192" y="140" width="5" height="6"/><rect x="206" y="156" width="5" height="6"/>
+    <rect x="18" y="112" width="5" height="6"/><rect x="32" y="130" width="5" height="6"/><rect x="158" y="108" width="5" height="6"/><rect x="172" y="128" width="5" height="6"/><rect x="306" y="106" width="5" height="6"/><rect x="318" y="128" width="5" height="6"/>
+  </g>
+  <g fill="#ffd27a">
+    <rect x="86" y="90" width="5" height="6"/><rect x="100" y="132" width="5" height="6"/><rect x="140" y="114" width="5" height="6"/><rect x="206" y="108" width="5" height="6"/><rect x="192" y="124" width="5" height="6"/><rect x="32" y="112" width="5" height="6"/><rect x="172" y="108" width="5" height="6"/><rect x="318" y="106" width="5" height="6"/>
+  </g>
+  <g transform="translate(26,172)">
+    <path d="M0 0 q-3 -22 1 -38" stroke="#6b4a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="translate(1,-38)" fill="#3f6b34">
+      <path d="M0 0 q-13 -3 -21 5 q9 -12 21 -5 Z"/><path d="M0 0 q13 -3 21 5 q-9 -12 -21 -5 Z"/>
+      <path d="M0 0 q-8 -11 -19 -13 q8 4 19 13 Z"/><path d="M0 0 q8 -11 19 -13 q-8 4 -19 13 Z"/><path d="M0 0 q0 -15 -2 -21 q4 6 2 21 Z"/>
+    </g>
+  </g>
+  <g transform="translate(316,172) scale(-1,1)">
+    <path d="M0 0 q-3 -19 1 -33" stroke="#6b4a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="translate(1,-33)" fill="#3a5f30">
+      <path d="M0 0 q-12 -3 -19 5 q8 -11 19 -5 Z"/><path d="M0 0 q12 -3 19 5 q-8 -11 -19 -5 Z"/>
+      <path d="M0 0 q-7 -10 -17 -12 q7 4 17 12 Z"/><path d="M0 0 q7 -10 17 -12 q-7 4 -17 12 Z"/><path d="M0 0 q0 -14 -2 -19 q4 5 2 19 Z"/>
+    </g>
+  </g>
+  <!-- the sandy lot where the boys played football -->
+  <rect x="0" y="162" width="340" height="18" fill="#cdb079"/>
+  <rect x="0" y="162" width="340" height="3" fill="#be9d63" opacity=".6"/>
+  <g fill="#a9885a" opacity=".5"><circle cx="40" cy="172" r="1"/><circle cx="95" cy="176" r="1"/><circle cx="210" cy="170" r="1"/><circle cx="250" cy="175" r="1"/><circle cx="300" cy="171" r="1"/></g>
+  <!-- football -->
+  <g transform="translate(150,167)">
+    <ellipse cx="0" cy="8.6" rx="10" ry="2.6" fill="#000" opacity=".16"/>
+    <circle cx="0" cy="0" r="8.4" fill="#f7f7f2" stroke="#2b2b2b" stroke-width="1"/>
+    <polygon points="0,-4.2 3.99,-1.3 2.47,3.4 -2.47,3.4 -3.99,-1.3" fill="#262626"/>
+    <g stroke="#2b2b2b" stroke-width="1" stroke-linecap="round">
+      <line x1="0" y1="-4.2" x2="0" y2="-8"/>
+      <line x1="3.99" y1="-1.3" x2="7.4" y2="-2.4"/>
+      <line x1="2.47" y1="3.4" x2="4.6" y2="6.3"/>
+      <line x1="-2.47" y1="3.4" x2="-4.6" y2="6.3"/>
+      <line x1="-3.99" y1="-1.3" x2="-7.4" y2="-2.4"/>
+    </g>
+  </g>
+</svg>`;
 function renderCover(){
   const {p,inner}=newPage('cover');
-  inner.appendChild(el('div','doodle-ball','⚽'));
-  inner.appendChild(el('div','big','Our'));
+  inner.appendChild(el('div','eyebrow','the'));
+  inner.appendChild(el('div','fam','Imam Family'));
+  const scene=el('div','scene');scene.innerHTML=AZIZIYAH_SVG;inner.appendChild(scene);
+  inner.appendChild(el('div','cap','Aziziyah · Makkah Al-Mukarramah · ~20 years ago'));
   inner.appendChild(el('div','big','World Cup'));
   inner.appendChild(el('div','yr','2026'));
-  inner.appendChild(el('div','note','Twenty years ago — no computers. Just the weekend paper, a notebook, and two brothers arguing over every match. Here is how we did it.'));
+  inner.appendChild(el('div','note','This is how Mudd & Muzz used to do it — up in Aziziyah, with the weekend paper and one notebook between two brothers. We loved every argument over it. Now it is yours.'));
   inner.appendChild(el('div','tap','tap to open ▸'));
   p.addEventListener('click',()=>go(1));mount(p);
 }
-/* ---------- GROUPS ---------- */
+/* ---------- GROUPS (ranking decides who reaches the Round of 32) ---------- */
 function renderGroups(){
   const {p,inner}=newPage();
   inner.appendChild(el('div','eyebrow','first, the draw —'));
   inner.appendChild(el('h2','round-title','The 12 Groups'));
-  inner.appendChild(el('div','sub','ranking decides the round of 32. after that, we call it ourselves.'));
+  inner.appendChild(el('div','sub','ranking gets the 32 teams through. every knockout game after that is YOUR call.'));
   const grid=el('div','groups-grid');
   GROUPS.forEach(([letter,teams],i)=>{
     const g=el('div','grp');g.style.animationDelay=(i*55)+'ms';
@@ -186,52 +253,54 @@ function renderGroups(){
   });
   inner.appendChild(grid);
   inner.appendChild(stamp('the draw',true));
-  mount(p);addBar(p,[mkBtn('build the bracket ▸',()=>go(2))]);
+  mount(p);addBar(p,[mkBtn('to the knockouts ▸',()=>go(2))]);
 }
-/* ---------- AUTO ROUNDS (all of them now) ---------- */
-function matchupsFor(round){
-  if(round==='R32') return R32.slice();
-  if(round==='R16') return R16F.map(([x,y])=>[S.R32[x],S.R32[y]]);
-  if(round==='QF')  return QFF.map(([x,y])=>[S.R16[x],S.R16[y]]);
-  if(round==='SF')  return SFF.map(([x,y])=>[S.QF[x],S.QF[y]]);
-  if(round==='F')   return [[S.SF[0],S.SF[1]]];
-}
-function computeWinners(round){
-  const ms=matchupsFor(round);
-  if(round==='R32') return ms.map(([a,b])=>byRank(a,b));
-  return ms.map((m,i)=>{const pk=PICKS[round][i];return (pk===m[0]||pk===m[1])?pk:byRank(m[0],m[1]);});
-}
-function renderAuto(round,t){
+/* ---------- INTERACTIVE ROUNDS (R32 -> Final, all picked by hand) ---------- */
+function renderPick(round,t){
   const {p,inner}=newPage();
   inner.appendChild(el('div','eyebrow',t.eye));
   inner.appendChild(el('h2','round-title',t.title));
   inner.appendChild(el('div','sub',t.sub));
-  const wrap=el('div','matches');inner.appendChild(wrap);
-  inner.appendChild(stamp(t.stamp,t.stampBlue));
-  const ms=matchupsFor(round);const wins=computeWinners(round);
-  const rows=ms.map((m,i)=>{
-    const mEl=el('div','match');mEl.style.animationDelay=(i*40)+'ms';
-    const vs=el('div','vsrow');const tA=teamChip(m[0]),tB=teamChip(m[1]);
+  const many=(round==='R32'||round==='R16');
+  const wrap=el('div',many?'matches':'pairwrap');inner.appendChild(wrap);
+  inner.appendChild(stamp('your call'));
+  const ms=matchupsFor(round);
+  const picks=new Array(ms.length).fill(null);
+  S[round]=picks;
+  const bar=addBar(p,[]);
+  const hint=el('div','hint','tap who wins — '+ms.length+(ms.length>1?' games':' game'));
+  ms.forEach((m,i)=>{
+    const mEl=el('div','match');mEl.style.animationDelay=(i*45)+'ms';
+    const vs=el('div','vsrow');
+    const tA=teamChip(m[0],true),tB=teamChip(m[1],true);
     vs.appendChild(tA);vs.appendChild(el('div','vs','v'));vs.appendChild(tB);
-    const cap=el('div','caption','');mEl.appendChild(vs);mEl.appendChild(cap);wrap.appendChild(mEl);
-    return {tA,tB,cap,a:m[0],b:m[1],w:wins[i]};
+    mEl.appendChild(vs);wrap.appendChild(mEl);
+    function pick(which){
+      tA.classList.remove('win','lose');tB.classList.remove('win','lose');
+      tA.querySelectorAll('.circle-svg').forEach(n=>n.remove());
+      tB.querySelectorAll('.circle-svg').forEach(n=>n.remove());
+      const wChip=which==='a'?tA:tB, lChip=which==='a'?tB:tA;
+      wChip.classList.add('win');wChip.appendChild(circleSVG());lChip.classList.add('lose');
+      picks[i]=which==='a'?m[0]:m[1];
+      done();
+    }
+    tA.addEventListener('click',()=>pick('a'));
+    tB.addEventListener('click',()=>pick('b'));
   });
-  S[round]=wins;mount(p);
-  const bar=addBar(p,[]);let i=0;
-  function step(){
-    if(i>=rows.length){bar.innerHTML='';bar.appendChild(mkBtn(t.next,()=>go(PAGES.indexOf(round)+1)));return;}
-    const r=rows[i];const winChip=(r.w===r.a)?r.tA:r.tB;const loseChip=(r.w===r.a)?r.tB:r.tA;
-    winChip.classList.add('win');winChip.appendChild(circleSVG());loseChip.classList.add('lose');
-    r.cap.textContent=(CAP[round]&&CAP[round][i])?CAP[round][i]:autoCaption(r.a,r.b);
-    r.cap.scrollIntoView({block:'nearest',behavior:'smooth'});
-    i++;setTimeout(step,760);
+  function done(){
+    if(picks.every(x=>x)){
+      bar.innerHTML='';
+      if(round!=='F'){const h2=el('div','hint','all picked ✓');bar.appendChild(h2);}
+      bar.appendChild(mkBtn(t.next,()=>go(PAGES.indexOf(round)+1)));
+    }
   }
-  setTimeout(step,520);
+  bar.appendChild(hint);
+  mount(p);
 }
 /* ---------- CHAMPION ---------- */
 function tracePath(team){
   const out=[];
-  ['QF','SF','F'].forEach(r=>{matchupsFor(r).forEach((m,i)=>{if(S[r][i]===team){const opp=m[0]===team?m[1]:m[0];out.push('beat '+opp);}});});
+  ['R32','R16','QF','SF','F'].forEach(r=>{matchupsFor(r).forEach((m,i)=>{if(S[r][i]===team){const opp=m[0]===team?m[1]:m[0];out.push(opp);}});});
   return out;
 }
 function confetti(){
@@ -243,11 +312,11 @@ function confetti(){
 function renderChamp(){
   const champ=S.F[0];const {p,inner}=newPage('champ');
   inner.appendChild(el('div','cup','🏆'));
-  inner.appendChild(el('div','label','our 2026 World Cup winner —'));
+  inner.appendChild(el('div','label','your 2026 World Cup winner —'));
   inner.appendChild(el('div','name',champ));
-  inner.appendChild(el('div','path','their road: '+tracePath(champ).join('  ›  ')));
-  inner.appendChild(el('div','ded','Now you do one. Take the groups, a pen, and argue it out with someone. Whoever you circle — that is your bracket. ⚽'));
-  mount(p);addBar(p,[mkBtn('↺ do it again',()=>go(0))]);confetti();
+  inner.appendChild(el('div','path','beat: '+tracePath(champ).join(', ')));
+  inner.appendChild(el('div','ded','That is your bracket — your calls, start to finish. Now pass the pen. ⚽'));
+  mount(p);addBar(p,[mkBtn('↺ start over',()=>go(0))]);confetti();
 }
 /* ---------- ROUTER ---------- */
 function go(n){
@@ -255,11 +324,11 @@ function go(n){
     page=n;const name=PAGES[n];
     if(name==='cover'){for(const k in S)delete S[k];renderCover();}
     else if(name==='groups')renderGroups();
-    else if(name==='R32')renderAuto('R32',{eye:'round of 32 —',title:'Round of 32',sub:'watch — ranking decides every one.',stamp:'by the rankings',stampBlue:true,next:'next round ▸'});
-    else if(name==='R16')renderAuto('R16',{eye:'round of 16 —',title:'Round of 16',sub:'still on ranking. circling the favourites.',stamp:'by the rankings',stampBlue:true,next:'on to the quarters ▸'});
-    else if(name==='QF')renderAuto('QF',{eye:'now it gets good —',title:'Quarter-finals',sub:'ranking is done. these are the calls.',stamp:'the picks',stampBlue:false,next:'into the semis ▸'});
-    else if(name==='SF')renderAuto('SF',{eye:'final four —',title:'Semi-finals',sub:'two games from the cup.',stamp:'the picks',stampBlue:false,next:'to the final ▸'});
-    else if(name==='F')renderAuto('F',{eye:'the big one —',title:'The Final',sub:'one match. one winner.',stamp:'the picks',stampBlue:false,next:'lift the cup 🏆'});
+    else if(name==='R32')renderPick('R32',{eye:'round of 32 — your turn now',title:'Round of 32',sub:'16 games. circle who you think goes through.',next:'round of 16 ▸'});
+    else if(name==='R16')renderPick('R16',{eye:'your winners advanced —',title:'Round of 16',sub:'8 games. pick them again.',next:'quarter-finals ▸'});
+    else if(name==='QF')renderPick('QF',{eye:'now it really matters —',title:'Quarter-finals',sub:'4 games. last eight standing.',next:'semi-finals ▸'});
+    else if(name==='SF')renderPick('SF',{eye:'final four —',title:'Semi-finals',sub:'2 games from the cup. who goes through?',next:'the final ▸'});
+    else if(name==='F')renderPick('F',{eye:'the big one —',title:'The Final',sub:'one match. one winner. pick your champion.',next:'lift the cup 🏆'});
     else if(name==='champ')renderChamp();
   });
 }
